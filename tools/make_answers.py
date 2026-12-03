@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Write the .ans files by running the accepted solution on every .in file.
 """
 import glob
@@ -44,7 +45,7 @@ def main():
             if run([sys.executable, brute], path) != ans:
                 raise SystemExit("brute force disagrees on %s" % path)
             checked_brute += 1
-        with open(path[:-3] + ".ans", "w") as f:
+        with open(path[:-3] + ".ans", "w", newline="\n") as f:
             f.write(ans + "\n")
     print("wrote %d .ans files using %s; checked against the brute force on the %d inputs with n <= %d"
           % (len(inputs), main_name, checked_brute, BRUTE_MAX_N))

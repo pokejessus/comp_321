@@ -1,8 +1,5 @@
 """Test-case generator for "Awkward-Free Photo".
 
-The generator only produces INPUTS. The .ans files are produced afterwards by running
-the accepted solution
-
 Graph families (all are "cycles with trees hanging off them"):
   fixed      an explicit list a_1..a_n written by hand
   cycles     given cycle lengths, remaining guests attach as trees with a chosen shape:
@@ -166,7 +163,7 @@ def check_valid(a):
 
 def write_case(folder, name, a):
     check_valid(a)
-    with open(os.path.join(folder, name + ".in"), "w") as f:
+    with open(os.path.join(folder, name + ".in"), "w", newline="\n") as f:
         f.write("%d\n%s\n" % (len(a), " ".join(map(str, a))))
 
 
@@ -193,7 +190,7 @@ def generate(data_dir):
         a = make()
         write_case(secret_dir, name, a)
         lines.append("%s.in  (n=%d): %s" % (name, len(a), desc))
-    with open(os.path.join(data_dir, "Description.txt"), "w") as f:
+    with open(os.path.join(data_dir, "Description.txt"), "w", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print("wrote %d sample and %d secret cases to %s" % (len(SAMPLES), len(SECRET), data_dir))
 
