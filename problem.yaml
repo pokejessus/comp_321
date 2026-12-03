@@ -1,0 +1,12 @@
+problem_format_version: legacy
+name: Awkward-Free Photo
+uuid: 8f3b2c4e-9d1a-4b7e-8c5f-2a6e1d9b4f03
+author: Raina Hu, Jessie Qiao, Jessica Xu
+source: COMP 321
+license: cc by-sa
+rights_owner: Raina Hu, Jessie Qiao, Jessica Xu
+limits:
+  time_limit: 1.0
+  memory: 512
+validation: default
+keywords: graphs, functional graph, dynamic programming, greedy, tree
