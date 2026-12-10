@@ -1,0 +1,4 @@
+*.in  text eol=lf
+*.ans text eol=lf
+*.txt text eol=lf
+*.py  text eol=lf
