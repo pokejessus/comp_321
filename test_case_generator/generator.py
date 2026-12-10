@@ -1,4 +1,5 @@
-"""Test-case generator for "Awkward-Free Photo".
+"""
+Test-case generator for "Awkward-Free Photo".
 
 Graph families (all are "cycles with trees hanging off them"):
   fixed      an explicit list a_1..a_n written by hand

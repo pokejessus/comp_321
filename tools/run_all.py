@@ -1,4 +1,5 @@
-"""Run every submission against every test case and print a verdict table.
+"""
+Run every submission against every test case and print a verdict table.
 """
 import glob
 import json

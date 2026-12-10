@@ -1,7 +1,10 @@
-"""Input format validator for "Awkward-Free Photo".
+"""
+Input format validator for "Awkward-Free Photo".
 
 Exit code 42 = input is correctly formatted, anything else = rejected
-(43 is used here so a failure is distinguishable from a crash).
+(43 is used here so a failure is distinguishable from a crash). 
+
+This is the usual format Kattis uses
 
 """
 import re
