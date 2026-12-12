@@ -12,7 +12,7 @@ def solve():
     dp0 = [0] * n   # vertex not taken
     dp1 = [1] * n   # vertex taken
 
-    # Peel the trees (leaves first)
+    # step 1 (trees): Peel the trees (leaves first)
     stack = [i for i in range(n) if indeg[i] == 0]
     while stack:
         v = stack.pop()
@@ -28,6 +28,7 @@ def solve():
     visited = [False] * n
     ans = 0
 
+    # step 2 (cycles)
     for s in range(n):
         if indeg[s] > 0 and not visited[s]:
             # collect the cycle
@@ -42,14 +43,15 @@ def solve():
             for first_taken in (False, True):
                 c0 = cyc[0]
                 if first_taken:
-                    p0, p1 = NEG, dp1[c0]
+                    p0, p1 = NEG, dp1[c0] # first guest is taken
                 else:
-                    p0, p1 = dp0[c0], NEG
+                    p0, p1 = dp0[c0], NEG # first guest is not taken
                 for i in range(1, len(cyc)):
                     c = cyc[i]
                     n0 = (p0 if p0 > p1 else p1) + dp0[c]
                     n1 = p0 + dp1[c]
                     p0, p1 = n0, n1
+                # if the first guest was taken then the last one cannot be taken since they are neighbours)
                 res = p0 if first_taken else (p0 if p0 > p1 else p1)
                 if res > best:
                     best = res

@@ -1,3 +1,13 @@
+"""
+Inefficient solution: Brute force
+
+For each guest, there are two choices, either to include or exclude them from the picture.
+It recursively explores every possible subset of guests and keeps track of the largest valid one.
+
+This solution gets a RTE, because Python limits the recursion depth to approx. 1000. For large test cases 
+with large n (n > 1000), a RecursionError is raised.
+"""
+
 def backtrack(u, n, a, selected):
     # base case: all guests decided
     if u == n:

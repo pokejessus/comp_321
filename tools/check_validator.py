@@ -1,5 +1,5 @@
 """
-This is hwere we check the if input validator actually does its job: every .in file must be accepted (exit 42) and a
+This is where we check the if input validator actually does its job: every .in file must be accepted (exit 42) and a
 collection of deliberately malformed inputs must be rejected (exit != 42).
 """
 import glob

@@ -1,3 +1,15 @@
+"""
+Wrong answer solution: Greedy
+
+The solution goes through each guest in index order. It picks a guest if that guest doesn't 
+give a gift to someone already picked and if no already picked guest gives a gift to them (greedy choice).
+
+This is wrong because each pick is a locally optimal choice, not necessarily a globally optimal one. Picking a guest now
+may block off choices that would have led to a larger set of guests.
+
+Example given in the presentation slides for sample 2.ins.
+"""
+
 def main():
     n = int(input())
     a = [x - 1 for x in map(int, input().split())]
